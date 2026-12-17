@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}Videos{% endblock %}
+
+{% block content %}
+
+<style>
+    .instagram-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 30px;
+        background: linear-gradient(145deg, #151b2e, #090e1c);
+        border-radius: 20px;
+        color: white;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 10px 30px #0006;
+    }
+
+    .instagram-container h1 {
+        text-align: center;
+        color: #60a5fa;
+        margin-bottom: 30px;
+    }
+
+    .video-card {
+        max-width: 500px;
+        margin: 25px auto;
+        padding: 20px;
+        background: #1e293b;
+        border-radius: 15px;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .video-card:hover {
+        transform: translateY(-4px);
+        background: #263750;
+    }
+
+    .video-card h2 {
+        color: #93c5fd;
+        margin-bottom: 15px;
+    }
+
+    .video-card video {
+        width: 100%;
+        max-height: 400px;
+        border-radius: 12px;
+        background: black;
+    }
+
+    .no-video {
+        color: #f87171;
+        padding: 15px;
+    }
+
+    .empty-video {
+        display: block;
+        text-align: center;
+        color: #94a3b8;
+        background: #1e293b;
+        padding: 22px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 19px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .empty-video:hover {
+        background: #334155;
+        color: #60a5fa;
+        transform: translateY(-3px);
+    }
+
+    .buttons {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .buttons a {
+        display: inline-block;
+        padding: 13px 25px;
+        margin: 7px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .buttons a:hover {
+        background: #1d4ed8;
+        transform: translateY(-3px);
+    }
+
+    .buttons .create-btn {
+        background: #16a34a;
+    }
+
+    .buttons .create-btn:hover {
+        background: #15803d;
+    }
+
+    @media(max-width: 600px) {
+        .instagram-container {
+            margin: 20px 10px;
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="instagram-container">
+
+    <h1>📸 Instagram Videos</h1>
+
+    {% for i in videos %}
+
+        <div class="video-card">
+            <a href="{% url 'detail_videos' i.pk %}">
+
+            <h2>🎬 {{ i.title }}</h2>
+
+
+                <video controls>
+                    <source src="{{ i.video.url }}">
+                    Brauzeringiz videoni qo'llab-quvvatlamaydi.
+                </video>
+                <p class="no-video">Video yuklanmagan</p>
+            </a>
+
+        </div>
+
+
+
+        <a href="{% url 'create_video' %}" class="empty-video">
+            🎬 Hozircha videolar mavjud emas.
+            <br><br>
+            Video joylash uchun bosing!
+        </a>
+
+    {% endfor %}
+
+    <div class="buttons">
+
+        <a href="{% url 'create_video' %}" class="create-btn">
+            + Video joylash
+        </a>
+
+        <a href="{% url 'home' %}">
+            🏠 Orqaga qaytish
+        </a>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

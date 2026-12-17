@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+
+{% block title %}Kitoblar{% endblock %}
+
+{% block content %}
+
+<style>
+    .books-container {
+        max-width: 850px;
+        margin: 50px auto;
+        padding: 35px;
+        background: linear-gradient(145deg, #151b2e, #090e1c);
+        border-radius: 20px;
+        color: white;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 10px 30px #0006;
+    }
+
+    .books-container h1 {
+        text-align: center;
+        color: #60a5fa;
+        margin-bottom: 25px;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .search-form input {
+        flex: 1;
+        padding: 14px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        color: white;
+        outline: none;
+    }
+
+    .search-form input:focus {
+        border-color: #3b82f6;
+    }
+
+    button {
+        padding: 13px 22px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .book-list {
+        padding-left: 25px;
+    }
+
+    .book-list li {
+        padding: 16px;
+        margin-bottom: 12px;
+        background: #1e293b;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .book-list li:hover {
+        background: #334155;
+        transform: translateX(5px);
+    }
+
+    .book-list a {
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .book-list a:hover {
+        color: #60a5fa;
+    }
+
+    .not-found {
+        text-align: center;
+        color: #f87171;
+        background: #351b27;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .create-section {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .create-btn {
+        display: inline-block;
+        padding: 13px 30px;
+        background: #16a34a;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+    }
+
+    .create-btn:hover {
+        background: #15803d;
+    }
+
+    .navigation {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #334155;
+        text-align: center;
+    }
+
+    .navigation h3 {
+        color: #93c5fd;
+    }
+
+    .navigation a {
+        display: inline-block;
+        padding: 11px 20px;
+        margin: 6px;
+        background: #334155;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        transition: 0.3s;
+    }
+
+    .navigation a:hover {
+        background: #2563eb;
+    }
+
+    @media(max-width: 600px) {
+        .books-container {
+            margin: 20px 10px;
+            padding: 20px;
+        }
+
+        .search-form {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="books-container">
+
+    <h1>📚 Barcha kitoblar ro'yxati</h1>
+
+    <form method="GET" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Kitob yoki muallifni qidir..."
+            value="{{ search }}"
+        >
+        <button type="submit">🔍 Qidirish</button>
+    </form>
+
+    {% if search and not books %}
+
+        <p class="not-found">
+            Bunday kitob yoki muallif topilmadi!
+        </p>
+
+    {% else %}
+
+        <ol class="book-list">
+            {% for book in books %}
+                <li>
+                    <a href="{% url 'book' book.pk %}">
+                        📖 {{ book.title }} — {{ book.author }}
+                    </a>
+                </li>
+            {% empty %}
+                <li>
+                    <a href="{% url 'create_book' %}">
+                        📚 Kitoblar mavjud emas. Yangi kitob qo'shish uchun bosing!
+                    </a>
+                </li>
+            {% endfor %}
+        </ol>
+
+    {% endif %}
+
+    <div class="create-section">
+        <h1>Yangi kitob qo'shish</h1>
+
+        <a href="{% url 'create_book' %}" class="create-btn">
+            + Kitob yaratish
+        </a>
+    </div>
+
+    <div class="navigation">
+        <h3>📌 Boshqa bo'limlarga o'tish</h3>
+
+        <a href="{% url 'users' %}">👨‍🎓 O'quvchilar</a>
+
+        <a href="{% url 'userbooks' %}">📚 O'quvchi kitoblari</a>
+
+        <a href="{% url 'home' %}">🏠 Uy</a>
+    </div>
+
+</div>
+
+{% endblock %}

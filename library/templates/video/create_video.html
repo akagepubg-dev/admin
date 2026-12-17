@@ -1,0 +1,121 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Video{% endblock %}
+
+{% block content %}
+
+<style>
+    .video-container {
+        max-width: 650px;
+        margin: 50px auto;
+        padding: 35px;
+        background: linear-gradient(145deg, #151b2e, #090e1c);
+        border-radius: 20px;
+        color: white;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 10px 30px #0006;
+    }
+
+    .video-container h1 {
+        text-align: center;
+        color: #60a5fa;
+        margin-bottom: 30px;
+    }
+
+    .video-container label {
+        display: block;
+        color: #cbd5e1;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .video-container input,
+    .video-container select,
+    .video-container textarea {
+        width: 100%;
+        padding: 13px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        color: white;
+        margin-bottom: 15px;
+        outline: none;
+    }
+
+    .video-container input:focus,
+    .video-container textarea:focus {
+        border-color: #3b82f6;
+    }
+
+    .video-container input[type="file"] {
+        cursor: pointer;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 14px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .back-btn {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        padding: 13px;
+        background: #334155;
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background: #475569;
+    }
+
+    @media(max-width: 600px) {
+        .video-container {
+            margin: 20px 10px;
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="video-container">
+
+    <h1>🎬 Video joylash</h1>
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <br>
+
+        <button type="submit" class="submit-btn">
+            🚀 Joylash
+        </button>
+
+    </form>
+
+    <a href="{% url 'videos' %}" class="back-btn">
+        ← Orqaga qaytish
+    </a>
+
+</div>
+
+{% endblock %}

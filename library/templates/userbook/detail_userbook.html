@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}UserBook{% endblock %}
+{% block content %}
+
+<style>
+    .detail-box {
+        max-width: 750px;
+        margin: 50px auto;
+        padding: 35px;
+        background: linear-gradient(145deg, #151b2e, #090e1c);
+        border-radius: 20px;
+        color: white;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 10px 30px #0006;
+    }
+
+    .detail-box h1 {
+        color: #60a5fa;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .detail-box h2, .detail-box h3 {
+        background: #1e293b;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    .detail-box p {
+        color: #93c5fd;
+        margin-top: 25px;
+    }
+
+    .detail-box a {
+        display: inline-block;
+        margin: 6px;
+        padding: 12px 22px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        transition: 0.3s;
+    }
+
+    .detail-box a:hover {
+        background: #1d4ed8;
+        transform: translateY(-3px);
+    }
+
+    @media(max-width: 600px) {
+        .detail-box {
+            margin: 20px 10px;
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="detail-box">
+
+    <h1>📚 O'quvchi va kitob ma'lumotlari</h1>
+
+    <h2>
+        👨‍🎓 {{ userbook.user.first_name }}
+        {{ userbook.user.last_name }}
+    </h2>
+
+    <h3>
+        📖 Kitob: {{ userbook.book.title }} <br>
+        📦 Jami: {{ userbook.book.count }} ta <br>
+        📝 Ta'rifi: {{ userbook.book.description }}
+    </h3>
+
+    <p>📌 Boshqa bo'limlarga o'tish:</p>
+
+    <a href="{% url 'users' %}">O'quvchilar</a>
+    <a href="{% url 'books' %}">Kitoblar</a>
+    <a href="{% url 'home' %}">🏠 Uy</a>
+    <a href="{% url 'userbooks' %}">← Orqaga</a>
+
+<form method="post"
+      action="{% url 'delete_userbook' userbook.pk %}"
+      onsubmit="return confirm('Haqiqatan ham o‘chirmoqchimisiz?')">
+
+    {% csrf_token %}
+
+    <button type="submit" class="delete-btn">
+        🗑 O'chirish
+    </button>
+
+</form>
+    <a href="{% url 'update_userbook' userbook.pk %}" >
+        <button type="submit" class="delete-btn">
+           ✒️ yangilash
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}

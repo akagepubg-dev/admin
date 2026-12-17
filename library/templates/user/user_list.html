@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+
+{% block title %}O'quvchilar{% endblock %}
+
+{% block content %}
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .users-container {
+        max-width: 850px;
+        margin: 50px auto;
+        padding: 35px;
+        background: linear-gradient(145deg, #151b2e, #090e1c);
+        border-radius: 20px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    .users-container h1 {
+        text-align: center;
+        color: #60a5fa;
+        margin-bottom: 30px;
+        font-size: 28px;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .search-form input {
+        flex: 1;
+        padding: 14px;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        outline: none;
+        background: #0f172a;
+        color: white;
+        font-size: 15px;
+    }
+
+    .search-form input:focus {
+        border-color: #3b82f6;
+    }
+
+    .search-form button {
+        padding: 14px 22px;
+        border: none;
+        border-radius: 10px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .search-form button:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .user-list {
+        padding-left: 25px;
+    }
+
+    .user-list li {
+        padding: 15px;
+        margin-bottom: 12px;
+        background: #1e293b;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .user-list li:hover {
+        background: #263750;
+        transform: translateX(5px);
+    }
+
+    .user-list a {
+        color: #e2e8f0;
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .user-list a:hover {
+        color: #60a5fa;
+    }
+
+    .not-found {
+        text-align: center;
+        color: #f87171;
+        padding: 15px;
+        background: #351b27;
+        border-radius: 10px;
+    }
+
+    .create-section {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .create-section h2 {
+        color: #93c5fd;
+        margin-bottom: 18px;
+    }
+
+    .create-btn {
+        display: inline-block;
+        padding: 13px 30px;
+        background: #16a34a;
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .create-btn:hover {
+        background: #15803d;
+        transform: translateY(-3px);
+    }
+
+    .navigation {
+        margin-top: 35px;
+        padding-top: 25px;
+        border-top: 1px solid #334155;
+        text-align: center;
+    }
+
+    .navigation h3 {
+        color: #93c5fd;
+        margin-bottom: 18px;
+    }
+
+    .navigation a {
+        display: inline-block;
+        margin: 6px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        background: #334155;
+        color: white;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .navigation a:hover {
+        background: #2563eb;
+    }
+
+    @media (max-width: 600px) {
+        .users-container {
+            margin: 20px 10px;
+            padding: 20px;
+        }
+
+        .search-form {
+            flex-direction: column;
+        }
+
+        .users-container h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="users-container">
+
+    <h1>📚 Barcha o'quvchilar ro'yxati</h1>
+
+    <form method="GET" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="O'quvchini qidir..."
+            value="{{ search }}"
+        >
+        <button type="submit">🔍 Qidirish</button>
+    </form>
+
+    {% if search and not users %}
+
+        <p class="not-found">Bunaqa o'quvchi topilmadi!</p>
+
+    {% else %}
+
+        <ol class="user-list">
+            {% for user in users %}
+                <li>
+                    <a href="{% url 'detail_user' user.pk %}">
+                        {{ user.first_name }} {{ user.last_name }}
+                    </a>
+                </li>
+            {% empty %}
+                <li>O'quvchilar mavjud emas.</li>
+            {% endfor %}
+        </ol>
+
+        <div class="create-section">
+            <h2>Yangi o'quvchi qo'shish</h2>
+
+            <a href="{% url 'create_user' %}" class="create-btn">
+                + O'quvchi yaratish
+            </a>
+        </div>
+
+    {% endif %}
+
+    <div class="navigation">
+
+        <h3>📌 Boshqa bo'limlarga o'tish</h3>
+
+        <a href="{% url 'books' %}">📖 Kitoblar</a>
+
+        <a href="{% url 'userbooks' %}">📚 O'quvchi kitoblari</a>
+
+        <br>
+
+        <a href="{% url 'home' %}">🏠 Asosiy oyna</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<style>
+    .home-container {
+        min-height: 75vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 30px 15px;
+        font-family: Arial, sans-serif;
+    }
+
+    .home-container h1 {
+        color: #2563eb;
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .home-container p {
+        color: #64748b;
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    .home-menu {
+        width: 100%;
+        max-width: 450px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .home-menu a {
+        display: block;
+        padding: 20px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        font-size: 19px;
+        font-weight: bold;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px #2563eb30;
+        transition: 0.3s;
+    }
+
+    .home-menu a:hover {
+        background: #1d4ed8;
+        transform: translateY(-4px);
+    }
+
+    .home-menu .instagram {
+        background: #9333ea;
+    }
+
+    .home-menu .instagram:hover {
+        background: #7e22ce;
+    }
+
+    @media(max-width: 600px) {
+        .home-container h1 {
+            font-size: 25px;
+        }
+
+        .home-menu a {
+            font-size: 16px;
+        }
+    }
+</style>
+
+<div class="home-container">
+
+    <h1>🏫 Maktabimizga xush kelibsiz!</h1>
+
+    <p>Maktabimizdagi barcha bo'limlar:</p>
+
+    <div class="home-menu">
+
+        <a href="{% url 'books' %}">
+            📚 Kitoblar — Kirish
+        </a>
+
+        <a href="{% url 'users' %}">
+            👨‍🎓 O'quvchilar — Kirish
+        </a>
+
+        <a href="{% url 'userbooks' %}">
+            📖 O'quvchi kitoblari — Kirish
+        </a>
+
+        <a href="{% url 'videos' %}" class="instagram">
+            📸 Instagram — Kirish
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

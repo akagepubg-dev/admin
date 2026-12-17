@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}User{% endblock %}
+
+{% block content %}
+
+<style>
+    .user-container {
+        max-width: 650px;
+        margin: 60px auto;
+        padding: 35px;
+        background: #171717;
+        border: 1px solid #333;
+        border-radius: 20px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .user-container h1 {
+        text-align: center;
+        color: #00d4ff;
+        margin-bottom: 30px;
+        font-size: 27px;
+    }
+
+    .user-info {
+        background: #222;
+        padding: 22px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        line-height: 2.2;
+        font-size: 17px;
+    }
+
+    .user-info span {
+        color: #00d4ff;
+        font-weight: bold;
+    }
+
+    .user-container p {
+        color: #aaa;
+        margin-bottom: 15px;
+    }
+
+    .user-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .user-buttons a,
+    .delete-btn {
+        text-decoration: none;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        background: #292929;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .user-buttons a:hover {
+        background: #00a6cc;
+        transform: translateY(-3px);
+    }
+
+    .delete-btn {
+        background: #dc3545;
+    }
+
+    .delete-btn:hover {
+        background: #a71d2a;
+        transform: translateY(-3px);
+    }
+
+    .back-btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background: #00a6cc !important;
+        color: white !important;
+        border-radius: 10px;
+        text-decoration: none;
+    }
+
+    .back-btn:hover {
+        background: #007f9e !important;
+    }
+</style>
+
+<div class="user-container">
+
+    <h1>👤 User haqida ma'lumot</h1>
+
+    <div class="user-info">
+        <p><span>Ismi:</span> {{ user.first_name }}</p>
+
+        <p><span>Familiyasi:</span> {{ user.last_name }}</p>
+
+        <p><span>Lavozimi:</span> {{ user.role }}</p>
+
+        <p><span>Yoshi:</span> {{ user.age }}</p>
+    </div>
+
+    <p>Asosiy oynalarga qaytish:</p>
+
+    <div class="user-buttons">
+        <a href="{% url 'books' %}">📚 Book</a>
+
+        <a href="{% url 'userbooks' %}">📖 UserBook</a>
+
+        <a href="{% url 'home' %}">🏠 Uy</a>
+    </div>
+
+    <p>Foydalanuvchini o'chirish:</p>
+
+<form method="post" action="{% url 'delete_user' user.pk %}">
+    {% csrf_token %}
+
+    <button type="submit" class="delete-btn">
+        🗑 O'chirish
+    </button>
+</form>
+    <br>
+
+    <a href="{% url 'users' %}" class="back-btn">
+        ← Orqaga qaytish
+    </a>
+    <a href="{% url 'update_user' user.pk %}" >
+        <button type="submit" class="delete-btn">
+           ✒️ yangilash
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}

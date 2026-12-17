@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Create Book{% endblock %}
+
+{% block content %}
+
+<style>
+    .create-container {
+        max-width: 650px;
+        margin: 50px auto;
+        padding: 35px;
+        background: linear-gradient(145deg, #151b2e, #090e1c);
+        border-radius: 20px;
+        color: white;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 10px 30px #0006;
+    }
+
+    .create-container h1 {
+        text-align: center;
+        color: #60a5fa;
+        margin-bottom: 30px;
+    }
+
+    .create-container form p {
+        margin-bottom: 20px;
+    }
+
+    .create-container label {
+        display: block;
+        margin-bottom: 8px;
+        color: #cbd5e1;
+        font-weight: bold;
+    }
+
+    .create-container input,
+    .create-container select,
+    .create-container textarea {
+        width: 100%;
+        padding: 13px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        color: white;
+        outline: none;
+    }
+
+    .create-container input:focus,
+    .create-container select:focus,
+    .create-container textarea:focus {
+        border-color: #3b82f6;
+    }
+
+    .main-btn {
+        width: 100%;
+        padding: 14px;
+        background: #2563eb;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .main-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .navigation {
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #334155;
+        text-align: center;
+    }
+
+    .navigation h3 {
+        color: #93c5fd;
+        margin-bottom: 15px;
+    }
+
+    .navigation a {
+        display: inline-block;
+        margin: 6px;
+        padding: 12px 20px;
+        background: #334155;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        transition: 0.3s;
+    }
+
+    .navigation a:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+    }
+
+    @media(max-width: 600px) {
+        .create-container {
+            margin: 20px 10px;
+            padding: 22px;
+        }
+
+        .navigation a {
+            display: block;
+        }
+    }
+</style>
+
+<div class="create-container">
+
+    <h1>📚 Yangi kitob qo'shish</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <br>
+
+        <button type="submit" class="main-btn">
+            + Book qo'shish
+        </button>
+    </form>
+
+    <div class="navigation">
+
+        <h3>📌 Boshqa bo'limlarga o'tish</h3>
+
+        <a href="{% url 'books' %}">← Kitoblarga qaytish</a>
+
+        <a href="{% url 'users' %}">👨‍🎓 O'quvchilar</a>
+
+        <a href="{% url 'userbooks' %}">📚 O'quvchi kitoblari</a>
+
+        <a href="{% url 'home' %}">🏠 Asosiy oyna</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

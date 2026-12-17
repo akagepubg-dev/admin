@@ -1,0 +1,127 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Video haqida{% endblock %}
+
+{% block content %}
+
+<style>
+    .detail-container {
+        max-width: 750px;
+        margin: 50px auto;
+        padding: 30px;
+        background: linear-gradient(145deg, #151b2e, #090e1c);
+        border-radius: 20px;
+        color: white;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 10px 30px #0006;
+        text-align: center;
+    }
+
+    .detail-container h1 {
+        color: #60a5fa;
+        margin-bottom: 25px;
+    }
+
+    .video-box {
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .video-box h2 {
+        color: #93c5fd;
+        margin-bottom: 20px;
+    }
+
+    .video-box video {
+        width: 100%;
+        max-height: 450px;
+        border-radius: 12px;
+        background: black;
+    }
+
+    .navigation {
+        margin-top: 25px;
+    }
+
+    .navigation a {
+        display: inline-block;
+        padding: 13px 22px;
+        margin: 6px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        transition: 0.3s;
+    }
+
+    .navigation a:hover {
+        background: #1d4ed8;
+        transform: translateY(-3px);
+    }
+
+    .navigation .back {
+        background: #16a34a;
+    }
+
+    .navigation .back:hover {
+        background: #15803d;
+    }
+
+    @media(max-width: 600px) {
+        .detail-container {
+            margin: 20px 10px;
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="detail-container">
+
+    <h1>🎬 Video haqida to'liq ma'lumot</h1>
+
+    <div class="video-box">
+
+        <h2>{{ video.title }}</h2>
+
+        {% if video.video %}
+            <video controls>
+                <source src="{{ video.video.url }}">
+                Brauzeringiz videoni qo'llab-quvvatlamaydi.
+            </video>
+        {% else %}
+            <p>Video yuklanmagan!</p>
+        {% endif %}
+
+    </div>
+
+    <div class="navigation">
+
+        <a href="{% url 'videos' %}" class="back">
+            ← Videolarga qaytish
+        </a>
+
+        <a href="{% url 'home' %}">
+            🏠 Asosiy oyna
+        </a>
+
+    </div>
+<form method="post"
+      action="{% url 'delete_video' video.pk %}"
+      onsubmit="return confirm('Haqiqatan ham o‘chirmoqchimisiz?')">
+
+    {% csrf_token %}
+
+    <button type="submit" class="delete-btn">
+        🗑 O'chirish
+    </button>
+
+</form>
+    <br>
+<a href="{% url 'update_video' video.pk%}">
+    <button type="button">✏️ Update</button>
+</a>
+</div>
+
+{% endblock %}

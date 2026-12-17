@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Update Video
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .update-wrapper {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 15px;
+    }
+
+    .update-card {
+        width: 100%;
+        max-width: 500px;
+        padding: 35px;
+        background: linear-gradient(145deg, #262626, #151515);
+        border: 1px solid #444;
+        border-radius: 22px;
+        box-shadow: 0 10px 35px #0008;
+        color: white;
+    }
+
+    .update-card h1 {
+        text-align: center;
+        font-size: 27px;
+        margin-bottom: 30px;
+        background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .update-card p {
+        margin-bottom: 20px;
+    }
+
+    .update-card label {
+        display: block;
+        margin-bottom: 8px;
+        color: #f5a0c5;
+        font-weight: bold;
+    }
+
+    .update-card input,
+    .update-card textarea,
+    .update-card select {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #555;
+        border-radius: 12px;
+        background: #303030;
+        color: white;
+        outline: none;
+        box-sizing: border-box;
+        transition: 0.3s;
+    }
+
+    .update-card input:focus,
+    .update-card textarea:focus {
+        border-color: #d62976;
+        box-shadow: 0 0 10px #d6297655;
+    }
+
+    .update-card input[type="file"] {
+        border: 1px dashed #d62976;
+        cursor: pointer;
+    }
+
+    .update-btn {
+        width: 100%;
+        padding: 14px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf);
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .update-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 20px #d6297677;
+    }
+
+    .instagram-icon {
+        text-align: center;
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    @media(max-width: 500px) {
+        .update-card {
+            padding: 22px;
+        }
+
+        .update-card h1 {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<div class="update-wrapper">
+
+    <div class="update-card">
+
+        <div class="instagram-icon">📸</div>
+
+        <h1>Video ma'lumotlarini o'zgartirish</h1>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="update-btn">
+                ✨ UPDATE
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

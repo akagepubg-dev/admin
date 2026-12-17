@@ -1,0 +1,173 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create UserBook{% endblock %}
+
+{% block content %}
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .create-container {
+        max-width: 650px;
+        margin: 50px auto;
+        padding: 35px;
+        background: linear-gradient(145deg, #151b2e, #090e1c);
+        border-radius: 20px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    .create-container h1 {
+        text-align: center;
+        color: #60a5fa;
+        margin-bottom: 30px;
+        font-size: 30px;
+    }
+
+    .create-container form p {
+        margin-bottom: 20px;
+    }
+
+    .create-container label {
+        display: block;
+        margin-bottom: 8px;
+        color: #cbd5e1;
+        font-weight: bold;
+    }
+
+    .create-container input,
+    .create-container select,
+    .create-container textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        background: #0f172a;
+        color: white;
+        outline: none;
+        font-size: 15px;
+    }
+
+    .create-container input:focus,
+    .create-container select:focus,
+    .create-container textarea:focus {
+        border-color: #3b82f6;
+    }
+
+    .create-container select option {
+        background: #0f172a;
+        color: white;
+    }
+
+    .main-btn {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: #2563eb;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .main-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .navigation {
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #334155;
+        text-align: center;
+    }
+
+    .navigation h3 {
+        color: #93c5fd;
+        margin-bottom: 18px;
+    }
+
+    .nav-btn {
+        display: inline-block;
+        margin: 6px;
+        padding: 12px 20px;
+        border-radius: 9px;
+        background: #334155;
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+    }
+
+    .back-btn {
+        background: #475569;
+    }
+
+    @media (max-width: 600px) {
+        .create-container {
+            margin: 20px 10px;
+            padding: 22px;
+        }
+
+        .create-container h1 {
+            font-size: 24px;
+        }
+
+        .nav-btn {
+            display: block;
+        }
+    }
+</style>
+
+<div class="create-container">
+
+    <h1>📚 O'quvchiga kitob biriktirish</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <br>
+
+        <button type="submit" class="main-btn">
+            + Yaratish
+        </button>
+    </form>
+
+    <div class="navigation">
+
+        <h3>📌 Boshqa bo'limlarga o'tish</h3>
+
+        <a href="{% url 'userbooks' %}" class="nav-btn back-btn">
+            ← Orqaga
+        </a>
+
+        <a href="{% url 'users' %}" class="nav-btn">
+            👨‍🎓 O'quvchilar
+        </a>
+
+        <a href="{% url 'books' %}" class="nav-btn">
+            📖 Kitoblar
+        </a>
+
+        <a href="{% url 'home' %}" class="nav-btn">
+            🏠 Asosiy oyna
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

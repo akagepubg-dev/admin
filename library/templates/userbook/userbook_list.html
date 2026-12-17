@@ -1,0 +1,170 @@
+
+{% extends 'base.html' %}
+
+{% block title %}UserBook{% endblock %}
+
+{% block content %}
+
+<style>
+    .books-container {
+        max-width: 850px;
+        margin: 50px auto;
+        padding: 35px;
+        background: linear-gradient(145deg, #151b2e, #090e1c);
+        border-radius: 20px;
+        color: white;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 10px 30px #0006;
+    }
+
+    .books-container h1 {
+        color: #60a5fa;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .search-form input {
+        flex: 1;
+        padding: 13px;
+        border: 1px solid #334155;
+        border-radius: 9px;
+        background: #0f172a;
+        color: white;
+        outline: none;
+    }
+
+    button {
+        padding: 12px 22px;
+        border: none;
+        border-radius: 9px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+    }
+
+    .book-list li {
+        background: #1e293b;
+        padding: 15px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .book-list li:hover {
+        background: #334155;
+        transform: translateX(5px);
+    }
+
+    .book-list a {
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .book-list a:hover {
+        color: #60a5fa;
+    }
+
+    .create-btn {
+        display: inline-block;
+        padding: 13px 25px;
+        background: #16a34a;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        margin-top: 10px;
+    }
+
+    .create-btn:hover {
+        background: #15803d;
+    }
+
+    .navigation {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #334155;
+        text-align: center;
+    }
+
+    .navigation h3 {
+        color: #93c5fd;
+    }
+
+    .navigation a {
+        display: inline-block;
+        padding: 11px 20px;
+        margin: 6px;
+        background: #334155;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+    }
+
+    .navigation a:hover {
+        background: #2563eb;
+    }
+
+    @media(max-width: 600px) {
+        .books-container {
+            margin: 20px 10px;
+            padding: 20px;
+        }
+
+        .search-form {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="books-container">
+
+    <h1>📚 O'quvchilar o'qiyotgan kitoblar</h1>
+
+    <form method="GET" class="search-form">
+        <input
+            placeholder="O'quvchi yoki kitobni qidir..."
+            name="search"
+            value="{{ search }}"
+        >
+        <button type="submit">🔍 Qidirish</button>
+    </form>
+
+    <ol class="book-list">
+        {% for userbook in userbooks %}
+            <li>
+                <a href="{% url 'userbook' userbook.pk %}">
+                    👨‍🎓 {{ userbook.user.first_name }}
+                    {{ userbook.user.last_name }}
+                    — 📖 {{ userbook.book.title }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Hozircha kitoblar mavjud emas.</li>
+        {% endfor %}
+    </ol>
+
+    <h1>Yangi kitob biriktirish</h1>
+
+    <center>
+        <a href="{% url 'create_userbook' %}" class="create-btn">
+            + Yaratish
+        </a>
+    </center>
+
+    <div class="navigation">
+        <h3>📌 Boshqa bo'limlarga o'tish</h3>
+
+        <a href="{% url 'books' %}">📖 Kitoblar</a>
+        <a href="{% url 'users' %}">👨‍🎓 O'quvchilar</a>
+        <a href="{% url 'home' %}">🏠 Uy</a>
+    </div>
+
+</div>
+
+{% endblock %}
